@@ -325,13 +325,23 @@
                     </div>
                 </div>
 
-                <!-- Section: 報名表單大標題 -->
+               <!-- Section: 報名表單大標題 (點擊展開/收合) -->
                 <div class="pt-2">
-                    <div class="flex items-center gap-2.5 bg-forest-50 border border-forest-500/25 rounded-2xl px-4 py-3">
-                        <i class="fa-solid fa-hand text-forest-600 text-xl"></i>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-forest-800 font-title tracking-wide">我要報名</h2>
-                    </div>
+                    <button type="button" id="toggle-signup-btn" aria-expanded="false"
+                        class="w-full flex items-center justify-between gap-3 bg-forest-600 hover:bg-forest-700 text-white rounded-2xl px-5 py-4 shadow-md hover:shadow-lg transition-all cursor-pointer group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-hand text-amber-300 text-xl"></i>
+                            <h2 class="text-xl sm:text-2xl font-extrabold font-title tracking-wide">我要報名</h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold bg-white/15 px-3.5 py-1.5 rounded-full border border-white/25">
+                            <span id="toggle-signup-text">點此展開填表</span>
+                            <i id="toggle-signup-icon" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                        </div>
+                    </button>
                 </div>
+
+                <!-- 報名欄位收合容器 (開始) -->
+                <div id="signup-fields-wrapper" class="hidden space-y-8 pt-2">
 
                 <!-- Section: 個人與班別資訊 (無數字編號) -->
                 <div>
@@ -611,6 +621,7 @@
                         <i class="fa-solid fa-shield-halved text-forest-500"></i> 此資料僅用於活動聯繫與通知
                     </p>
                 </div>
+</div> <!-- ⬅️ 新增這行：報名欄位收合容器 (結束) -->
 
                 <!-- Section: 活動預告 -->
                 <div class="pt-5 border-t border-earth-200 space-y-4">
@@ -1688,6 +1699,34 @@
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) {
                     syncQuotaFromSheet();
+                }
+            });
+
+// 點擊「我要報名」展開 / 收合表單區塊
+            const toggleSignupBtn = document.getElementById('toggle-signup-btn');
+            const signupFieldsWrapper = document.getElementById('signup-fields-wrapper');
+            const toggleSignupText = document.getElementById('toggle-signup-text');
+            const toggleSignupIcon = document.getElementById('toggle-signup-icon');
+
+            function setSignupExpanded(expand) {
+                if (!signupFieldsWrapper) return;
+                signupFieldsWrapper.classList.toggle('hidden', !expand);
+                toggleSignupBtn?.setAttribute('aria-expanded', String(expand));
+                if (toggleSignupText) {
+                    toggleSignupText.textContent = expand ? '收合報名表單' : '點此展開填表';
+                }
+                if (toggleSignupIcon) {
+                    toggleSignupIcon.classList.toggle('rotate-180', expand);
+                }
+            }
+
+            toggleSignupBtn?.addEventListener('click', () => {
+                const isHidden = signupFieldsWrapper?.classList.contains('hidden');
+                setSignupExpanded(Boolean(isHidden));
+                if (isHidden) {
+                    setTimeout(() => {
+                        toggleSignupBtn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
                 }
             });
 
