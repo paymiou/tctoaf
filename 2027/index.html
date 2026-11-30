@@ -1492,16 +1492,19 @@
                 copyToClipboard(summary, '已複製報名資訊至剪貼簿！');
             });
 
-            // Reset Form Button
+// Reset Form Button
             document.getElementById('reset-btn').addEventListener('click', () => {
                 form.reset();
                 locationContainer.classList.add('hidden');
                 eventCards.forEach(card => card.classList.remove('selected'));
                 updateClassPreview();
                 updateQuotaDisplay();
+                setSignupExpanded(true); // 保持「我要報名」展開（若想改回預設收合，把 true 改成 false 即可）
                 document.getElementById('receipt-card')?.classList.add('hidden');
                 document.getElementById('form-card')?.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    document.getElementById('toggle-signup-btn')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
             });
 
             // ----------------------------------------------------
