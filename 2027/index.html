@@ -290,6 +290,34 @@
                             <p class="text-xs sm:text-sm text-earth-700 leading-relaxed">
                                 苑裡謝美妹師姐，以自然農法栽種的虎頭柑 (年柑、酸柑)，結合客家先民的智慧，邀您親手製作、走進酸柑茶的工藝、風味到延續客家文化。中午蔬食宴～禪廚蔬食餐廳，於2025年榮獲「綠・蔬食評鑑指南」一星餐廳，經過「苗栗頭屋」絕不能錯過！
                             </p>
+<!-- 新增：勾選後展開的參加人數下拉選單 -->
+                                <div id="event-2-count-wrapper" class="hidden mt-3.5 pt-3 border-t border-amberTea-500/25 flex flex-wrap items-center justify-between gap-2">
+                                    <label for="event-2-count" class="text-xs sm:text-sm font-bold text-amberTea-700 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-user-plus"></i>
+                                        <span>參加人數 (含本人) <span class="text-rose-500">*</span></span>
+                                    </label>
+                                    <div class="relative">
+                                        <select id="event-2-count" name="event2Count"
+                                            class="bg-white border-2 border-amberTea-500/40 text-earth-900 text-xs sm:text-sm font-bold rounded-xl pl-3.5 pr-9 py-1.5 appearance-none focus:outline-none focus:ring-2 focus:ring-amberTea-500 cursor-pointer">
+                                            <option value="1">1 人</option>
+                                            <option value="2">2 人</option>
+                                            <option value="3">3 人</option>
+                                            <option value="4">4 人</option>
+                                            <option value="5">5 人</option>
+                                            <option value="6">6 人</option>
+                                            <option value="7">7 人</option>
+                                            <option value="8">8 人</option>
+                                            <option value="9">9 人</option>
+                                            <option value="10">10 人</option>
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-amberTea-700">
+                                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
                             <div class="space-y-1.5 text-xs sm:text-sm text-earth-800 pt-1">
                                 <div class="flex items-start gap-2">
                                     <i class="fa-regular fa-clock fa-fw text-amberTea-600 mt-1 shrink-0"></i>
@@ -1000,7 +1028,7 @@
         </div>
     </div>
 
-    <!-- JavaScript Logic -->
+<!-- JavaScript Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
@@ -1037,6 +1065,8 @@
             const event2Card = document.getElementById('event-2-card');
             const event2CheckboxBox = document.getElementById('event-2-checkbox-box');
             const event2FullBadge = document.getElementById('event-2-full-badge');
+            const event2CountWrapper = document.getElementById('event-2-count-wrapper');
+            const event2CountSelect = document.getElementById('event-2-count');
             const quotaTextEl = document.getElementById('quota-text');
             const quotaBadgeEl = document.getElementById('quota-badge');
             const quotaSyncStatusEl = document.getElementById('quota-sync-status');
@@ -1101,7 +1131,9 @@
             // Event Card Selection Toggle
             eventCards.forEach((card) => {
                 const checkbox = card.querySelector('.event-checkbox');
-                card.addEventListener('click', () => {
+                card.addEventListener('click', (e) => {
+                    // 點擊人數下拉選單區域時，不觸發卡片取消勾選
+                    if (e.target.closest('#event-2-count-wrapper')) return;
                     if (!checkbox) return;
                     if (checkbox.disabled) {
                         showToast('「1/16 客家酸柑茶手作體驗與蔬食饗宴」40 位名額已額滿！', 'error');
@@ -1112,6 +1144,10 @@
                     eventsError?.classList.add('hidden');
                     updateQuotaDisplay();
                 });
+            });
+
+            event2CountSelect?.addEventListener('change', () => {
+                updateQuotaDisplay();
             });
 
             // Class Code Live Preview Updater
@@ -1323,10 +1359,17 @@
                     isValid = false;
                 }
 
-                // Double check quota before submission
-                if (selectedEvents.includes(EVENT2_NAME) && getRemainingQuota() <= 0) {
-                    showToast('抱歉！1/16 手作體驗名額（40 位）已額滿，請取消勾選後再送出。', 'error');
-                    showValidationModal(['1/16 手作體驗名額（40 位）已額滿，請取消勾選該項後再送出。'], event2Card);
+                // Double check quota & selected headcount before submission
+                const hasSelectedEvent2 = selectedEvents.includes(EVENT2_NAME);
+                const event2Count = hasSelectedEvent2 ? (parseInt(event2CountSelect?.value || '1', 10) || 1) : 0;
+                const currentRemaining = getRemainingQuota();
+
+                if (hasSelectedEvent2 && (currentRemaining <= 0 || event2Count > currentRemaining)) {
+                    const msg = currentRemaining <= 0
+                        ? '抱歉！1/16 手作體驗名額（40 位）已額滿，請取消勾選後再送出。'
+                        : `抱歉！1/16 手作體驗目前僅剩 ${currentRemaining} 位名額，請調整參加人數後再送出。`;
+                    showToast(msg, 'error');
+                    showValidationModal([msg], event2Card);
                     updateQuotaDisplay();
                     return;
                 }
@@ -1343,7 +1386,6 @@
                 const classCode = `${classYearVal}${classSeriesVal}${classNumVal}`;
                 const timestamp = new Date();
                 const formattedTime = `${timestamp.getFullYear()}/${String(timestamp.getMonth()+1).padStart(2,'0')}/${String(timestamp.getDate()).padStart(2,'0')} ${String(timestamp.getHours()).padStart(2,'0')}:${String(timestamp.getMinutes()).padStart(2,'0')}`;
-                // 暫時以目前已知最新編號推算預估編號，送出後再向 GAS 同步後端實際寫入的 CX30-xxx 編號
                 const provisionalId = computeProvisionalSubmissionId(lastSheetLatestId);
 
                 const payload = {
@@ -1359,6 +1401,7 @@
                     lineId: (lineIdInput?.value || '').trim(),
                     email: emailVal,
                     events: selectedEvents,
+                    event2Count: event2Count,
                     time: formattedTime
                 };
 
@@ -1371,7 +1414,6 @@
                 if (GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith('https://')) {
                     try {
                         await sendToGoogleSheet(GAS_WEB_APP_URL, payload);
-                        // 因 no-cors 無法直接讀取 POST 回應本體，短暫等待後透過 JSONP 取得後端實際產生的編號與最新名額
                         await new Promise(resolve => setTimeout(resolve, 1200));
                         const syncedInfo = await syncQuotaFromSheet({ returnData: true });
                         if (syncedInfo && syncedInfo.latestId) {
@@ -1389,7 +1431,7 @@
                 // Update local quota state
                 lastSubmissionData = payload;
                 if (selectedEvents.includes(EVENT2_NAME) && typeof sheetBookedCount === 'number') {
-                    sheetBookedCount += 1;
+                    sheetBookedCount += event2Count;
                 }
                 updateQuotaDisplay();
 
@@ -1426,7 +1468,6 @@
                 document.getElementById('receipt-name').textContent = data.name || '--';
                 document.getElementById('receipt-region').textContent = data.region;
                 
-                const locationWrapper = document.getElementById('receipt-location-wrapper');
                 if (data.region === '中苑本部') {
                     document.getElementById('receipt-location').textContent = '中苑本部';
                 } else {
@@ -1450,7 +1491,9 @@
                     const icon = document.createElement('i');
                     icon.className = "fa-solid fa-leaf text-forest-500 text-xs mt-1 shrink-0";
                     const titleSpan = document.createElement('span');
-                    titleSpan.textContent = item;
+                    titleSpan.textContent = (item === EVENT2_NAME && data.event2Count)
+                        ? `${item}（參加人數：${data.event2Count} 人）`
+                        : item;
                     topRow.appendChild(icon);
                     topRow.appendChild(titleSpan);
                     li.appendChild(topRow);
@@ -1481,8 +1524,11 @@
                 if (!lastSubmissionData) return;
                 const locStr = lastSubmissionData.region === '中苑本部' ? '' : ` (${lastSubmissionData.location})`;
                 const eventsWithGroups = lastSubmissionData.events.map(ev => {
+                    const label = (ev === EVENT2_NAME && lastSubmissionData.event2Count)
+                        ? `${ev}（參加人數：${lastSubmissionData.event2Count} 人）`
+                        : ev;
                     const gUrl = EVENT_GROUP_LINKS[ev];
-                    return gUrl ? `${ev}\n  LINE 群組：${gUrl}` : ev;
+                    return gUrl ? `${label}\n  LINE 群組：${gUrl}` : label;
                 }).join('\n');
                 const summary = `【慈心30週年活動報名資訊】\n` +
                     `報名編號：#${lastSubmissionData.id}\n` +
@@ -1498,14 +1544,15 @@
                 copyToClipboard(summary, '已複製報名資訊至剪貼簿！');
             });
 
-// Reset Form Button
+            // Reset Form Button
             document.getElementById('reset-btn').addEventListener('click', () => {
                 form.reset();
                 locationContainer.classList.add('hidden');
+                event2CountWrapper?.classList.add('hidden');
                 eventCards.forEach(card => card.classList.remove('selected'));
                 updateClassPreview();
                 updateQuotaDisplay();
-                setSignupExpanded(true); // 保持「我要報名」展開（若想改回預設收合，把 true 改成 false 即可）
+                setSignupExpanded(true);
                 document.getElementById('receipt-card')?.classList.add('hidden');
                 document.getElementById('form-card')?.classList.remove('hidden');
                 setTimeout(() => {
@@ -1580,12 +1627,33 @@
                 return Math.max(0, EVENT2_QUOTA_LIMIT - booked);
             }
 
-            // Update remaining quota badge and lock/unlock event 2 option when full
+            // Update remaining quota badge, headcount dropdown & lock/unlock event 2 option when full
             function updateQuotaDisplay() {
                 const baseRemaining = getRemainingQuota();
                 const isSelected = Boolean(event2Checkbox && event2Checkbox.checked);
-                const displayRemaining = Math.max(0, baseRemaining - (isSelected ? 1 : 0));
                 const isFull = baseRemaining <= 0 && !isSelected;
+
+                if (event2CountWrapper) {
+                    event2CountWrapper.classList.toggle('hidden', !isSelected);
+                }
+
+                let selectedCount = 0;
+                if (event2CountSelect) {
+                    const maxSelectable = Math.min(10, Math.max(1, baseRemaining));
+                    Array.from(event2CountSelect.options).forEach(opt => {
+                        const val = parseInt(opt.value, 10);
+                        opt.disabled = val > maxSelectable;
+                        opt.textContent = val > maxSelectable ? `${val} 人 (名額不足)` : `${val} 人`;
+                    });
+                    if (parseInt(event2CountSelect.value, 10) > maxSelectable) {
+                        event2CountSelect.value = String(maxSelectable);
+                    }
+                    if (isSelected) {
+                        selectedCount = parseInt(event2CountSelect.value, 10) || 1;
+                    }
+                }
+
+                const displayRemaining = Math.max(0, baseRemaining - selectedCount);
 
                 if (quotaTextEl) {
                     quotaTextEl.textContent = `剩餘 ${displayRemaining} / ${EVENT2_QUOTA_LIMIT} 位`;
@@ -1595,7 +1663,6 @@
                     event2Checkbox.disabled = isFull;
                 }
 
-                // 額滿時直接將左側勾選框替換為「已額滿！」徽章，並隱藏右上角名額徽章（避免重複顯示「已額滿」）
                 if (event2CheckboxBox) {
                     event2CheckboxBox.classList.toggle('hidden', isFull);
                 }
@@ -1711,7 +1778,9 @@
                 }
             });
 
-// 點擊「我要報名」展開 / 收合表單區塊
+            // ----------------------------------------------------
+            // 8-2. 「我要報名」展開 / 收合邏輯
+            // ----------------------------------------------------
             const toggleSignupBtn = document.getElementById('toggle-signup-btn');
             const signupFieldsWrapper = document.getElementById('signup-fields-wrapper');
             const toggleSignupText = document.getElementById('toggle-signup-text');
