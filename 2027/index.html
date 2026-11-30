@@ -11,6 +11,7 @@
     <meta property="og:site_name" content="慈心基金會—台中推廣課">
     <meta property="og:title" content="「慈心❸⓿週年」系列活動開放報名囉❗">
     <meta property="og:description" content="慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。">
+<meta property="og:image" content="https://paymiou.github.io/tctoaf/2027/pic1.jpg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -130,46 +131,10 @@
     <main class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-10">
         
         <!-- Header Banner Section -->
-        <header class="relative bg-gradient-to-br from-forest-700 via-forest-600 to-forest-800 text-white rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden mb-8 border border-forest-500/30">
-            <!-- Decorative SVG Foliage Background Elements -->
-            <div class="absolute -right-10 -bottom-10 opacity-15 pointer-events-none">
-                <svg width="240" height="240" viewBox="0 0 100 100" fill="currentColor">
-                    <path d="M50 0 C60 30, 90 40, 100 50 C70 60, 60 90, 50 100 C40 70, 10 60, 0 50 C30 40, 40 10, 50 0 Z"/>
-                </svg>
-            </div>
-            <div class="absolute right-8 top-6 opacity-25 text-amber-200 floating-leaf">
-                <i class="fa-solid fa-leaf text-5xl"></i>
-            </div>
-            
-            <!-- Badge -->
-            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4 border border-white/20">
-                <i class="fa-solid fa-seedling text-amber-300"></i>
-                慈心基金會—台中推廣課
-            </div>
-
-            <h1 class="text-2xl sm:text-4xl font-bold tracking-wide text-white font-title leading-snug text-center">
-                「慈心❸⓿週年」系列活動<br>開放報名囉❗
-            </h1>
-
-            <div class="mt-6 flex flex-wrap items-center gap-4 text-xs font-medium text-forest-100/90 border-t border-forest-500/40 pt-4">
-                <div class="space-y-1.5">
-                    <span class="flex flex-wrap items-center gap-2">
-                        <span class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-location-dot text-amber-300"></i>
-                            <span>主場：台中學苑、區域教室連線學習</span>
-                        </span>
-                        <button type="button" id="open-classroom-btn"
-                            class="inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-amber-200 hover:text-white px-2.5 py-1 rounded-full text-[11px] font-bold border border-white/25 transition-all cursor-pointer">
-                            <i class="fa-solid fa-tv text-[10px]"></i>
-                            <span>連線教室</span>
-                        </button>
-                    </span>
-                    <span class="flex items-start gap-1.5">
-                        <i class="fa-solid fa-phone text-amber-300 mt-0.5 shrink-0"></i>
-                        <span>聯繫窗口：台中慈心全職 李怡霈<br class="sm:hidden"> <span class="sm:ml-1">04-37069300 #622200</span></span>
-                    </span>
-                </div>
-            </div>
+        <header class="rounded-3xl shadow-xl overflow-hidden mb-8 border border-earth-200/70 bg-white">
+            <img src="https://paymiou.github.io/tctoaf/2027/pic1.jpg" 
+                 alt="「慈心30週年」系列活動開放報名囉！" 
+                 class="w-full h-auto block object-cover">
         </header>
 
         <!-- Registration Form Card -->
@@ -194,10 +159,29 @@
                         </div>
                     </div>
 
-                    <p class="mb-4 text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200/80 rounded-xl px-3.5 py-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-info text-rose-600 shrink-0"></i>
-                        <span>僅開放 廣論學員 報名</span>
-                    </p>
+                    <div class="mb-4 text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200/80 rounded-xl px-3.5 py-3 space-y-2">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-rose-600 shrink-0"></i>
+                            <span>僅開放 廣論學員 報名</span>
+                        </div>
+                        <div class="pt-2 border-t border-rose-200/70 space-y-1.5 text-xs sm:text-sm font-semibold text-rose-800">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-rose-600 shrink-0"></i>
+                                    <span>主場：台中學苑、區域教室連線學習</span>
+                                </span>
+                                <button type="button" id="open-classroom-btn"
+                                    class="inline-flex items-center gap-1 bg-white hover:bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-rose-300 shadow-xs transition-all cursor-pointer">
+                                    <i class="fa-solid fa-tv text-[10px]"></i>
+                                    <span>連線教室</span>
+                                </button>
+                            </div>
+                            <div class="flex items-start gap-1.5">
+                                <i class="fa-solid fa-phone text-rose-600 mt-0.5 shrink-0"></i>
+                                <span>聯繫窗口：台中慈心全職 李怡霈<br class="sm:hidden"> <span class="sm:ml-1">04-37069300 #622200</span></span>
+                            </div>
+                        </div>
+                    </div>
 
                     <p class="mb-4 text-xs sm:text-sm text-earth-700 leading-relaxed bg-forest-50/70 border border-forest-500/20 rounded-xl px-3.5 py-2.5">
                         慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。
