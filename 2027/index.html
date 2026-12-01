@@ -522,7 +522,7 @@
                                 <!-- LINE ID -->
                                 <div class="space-y-1.5">
                                     <label for="line-id" class="block text-sm font-bold text-earth-800">
-                                        LINE ID <span class="text-xs font-normal text-earth-600">(選填)</span>
+                                        LINE ID <span class="text-xs font-normal text-rose-600">（與 Email 至少填寫一項 *）</span>
                                     </label>
                                     <div class="relative">
                                         <input type="text" id="line-id" name="lineId" placeholder="輸入ID，以利活動聯繫" maxlength="50" autocomplete="off"
@@ -536,7 +536,7 @@
                                 <!-- 電子信箱 (Email) -->
                                 <div class="space-y-1.5 md:col-span-2">
                                     <label for="email" class="block text-sm font-bold text-earth-800">
-                                        電子信箱 (Email) <span class="text-xs font-normal text-forest-700">（填寫後可自動寄送報名回條至信箱）</span>
+                                        電子信箱 (Email) <span class="text-xs font-normal text-forest-700">（與 LINE ID 至少填寫一項 *；填寫後可自動寄送回條）</span>
                                     </label>
                                     <div class="relative">
                                         <input type="email" id="email" name="email" placeholder="example@gmail.com" maxlength="100" autocomplete="email"
@@ -1423,10 +1423,17 @@
                     isValid = false;
                 }
 
-                // Validate Email (optional, but must match format if entered)
+                // Validate LINE ID & Email (at least one required; if email is entered, check format)
+                const lineIdVal = (lineIdInput?.value || '').trim();
                 const emailVal = (emailInput?.value || '').trim();
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (emailVal && !emailRegex.test(emailVal)) {
+
+                if (!lineIdVal && !emailVal) {
+                    emailError?.classList.remove('hidden');
+                    validationMessages.push('聯繫方式：LINE ID 與電子信箱 (Email) 至少須填寫一項');
+                    if (!firstInvalidEl) firstInvalidEl = lineIdInput || emailInput;
+                    isValid = false;
+                } else if (emailVal && !emailRegex.test(emailVal)) {
                     emailError?.classList.remove('hidden');
                     validationMessages.push('電子信箱 (Email)：請輸入有效的電子信箱格式');
                     if (!firstInvalidEl) firstInvalidEl = emailInput;
