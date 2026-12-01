@@ -754,6 +754,9 @@
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-earth-900 font-title">報名成功！電子回條</h2>
                     <p class="text-sm text-earth-600">感謝您的熱情參與，我們已收到您的報名資料。</p>
+<p class="text-xs font-bold text-amberTea-700 bg-amberTea-100/70 border border-amberTea-500/25 rounded-xl px-3.5 py-2 inline-block">
+    💡 建議截圖保存本畫面或點擊下方複製資訊，並務必點擊連結加入活動 LINE 群組！
+</p>
                 </div>
 
                 <!-- Receipt Content Ticket Style -->
@@ -896,9 +899,15 @@
                 </button>
             </div>
 
-            <!-- Collapsible Inquiry Form -->
+<!-- Collapsible Inquiry Form -->
             <div id="inquiry-form-wrapper" class="hidden pt-2">
                 <form id="inquiry-form" class="space-y-4" novalidate>
+                    <!-- 防機器人蜜罐欄位（正常使用者不會看到也不會填寫） -->
+                    <div class="sr-only" aria-hidden="true">
+                        <label for="inquiry-website">請勿填寫此欄位</label>
+                        <input type="text" id="inquiry-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <!-- 提問人姓名 -->
                         <div class="space-y-1.5">
@@ -1423,13 +1432,12 @@
                     isValid = false;
                 }
 
-                // Validate LINE ID & Email (at least one required; if email is entered, check format)
+               // Validate LINE ID & Email (at least one required; if email is entered, check format)
                 const lineIdVal = (lineIdInput?.value || '').trim();
                 const emailVal = (emailInput?.value || '').trim();
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
                 if (!lineIdVal && !emailVal) {
-                    emailError?.classList.remove('hidden');
                     validationMessages.push('聯繫方式：LINE ID 與電子信箱 (Email) 至少須填寫一項');
                     if (!firstInvalidEl) firstInvalidEl = lineIdInput || emailInput;
                     isValid = false;
@@ -1956,6 +1964,8 @@
             const inquirySuccessBox = document.getElementById('inquiry-success-box');
             const inquiryAgainBtn = document.getElementById('inquiry-again-btn');
 
+            let inquiryOpenedAt = 0;
+
             toggleInquiryBtn?.addEventListener('click', () => {
                 if (!inquiryFormWrapper) return;
                 const isHidden = inquiryFormWrapper.classList.contains('hidden');
@@ -1964,6 +1974,7 @@
                     toggleInquiryText.textContent = isHidden ? '收合提問表單' : '點此填寫問題';
                 }
                 if (isHidden) {
+                    inquiryOpenedAt = Date.now();
                     setTimeout(() => {
                         inquiryNameInput?.focus();
                     }, 100);
@@ -2026,7 +2037,9 @@
                     name: qName,
                     email: qEmail,
                     question: qText,
-                    time: timeStr
+                    time: timeStr,
+                    hp: (document.getElementById('inquiry-website')?.value || '').trim(),
+                    elapsedMs: inquiryOpenedAt ? (Date.now() - inquiryOpenedAt) : 5000
                 };
 
                 if (inquirySubmitBtn) {
