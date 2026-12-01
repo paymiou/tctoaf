@@ -11,7 +11,7 @@
     <meta property="og:site_name" content="慈心基金會—台中推廣課">
     <meta property="og:title" content="「慈心❸⓿週年」系列-中區活動開放報名囉❗">
     <meta property="og:description" content="慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。">
-<meta property="og:image" content="https://paymiou.github.io/tctoaf/2027/pic1.jpg">
+    <meta property="og:image" content="https://paymiou.github.io/tctoaf/2027/pic1.jpg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -130,535 +130,554 @@
     <!-- Main Container -->
     <main class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-10">
         
-<!-- Header Banner Section -->
-        <header class="relative rounded-3xl shadow-xl overflow-hidden mb-8 border border-earth-200/70 bg-white">
+        <!-- Header Banner Section -->
+        <header id="page-header" class="relative rounded-3xl shadow-xl overflow-hidden mb-8 border border-earth-200/70 bg-white">
             <img src="https://paymiou.github.io/tctoaf/2027/pic1.jpg" 
                  alt="「慈心30週年」系列活動開放報名囉！" 
                  class="w-full h-auto block object-cover">
             
-<!-- 疊加在圖片上的「中區活動報名」文字 (Noto Sans TC 字體) -->
-            <div class="absolute top-[35%] left-[10%] z-10 pointer-events-none">
+            <!-- 疊加在圖片上的「中區活動報名」文字 (Noto Sans TC 字體) -->
+            <div class="absolute top-[40%] left-[10%] z-10 pointer-events-none">
                 <span class="inline-block bg-forest-700/90 text-amber-200 border border-amber-300/60 backdrop-blur-sm px-4 py-1 sm:px-7 sm:py-1.5 rounded-full text-sm sm:text-2xl font-bold tracking-[0.2em] pl-[calc(1rem+0.2em)] sm:pl-[calc(1.75rem+0.2em)] font-sans shadow-lg">
-                    中區 活動報名
+                    中區活動報名
                 </span>
             </div>
         </header>
 
         <!-- Registration Form Card -->
-        <div id="form-card" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-earth-200/70 relative">
+        <div id="form-card" class="space-y-6">
             
-            <form id="registration-form" class="space-y-8" novalidate>
+            <form id="registration-form" class="space-y-6" novalidate>
 
-                <!-- Section: 理念課程 -->
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-earth-200 mb-3">
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-table-list text-forest-600 text-lg"></i>
-                            <h2 class="text-lg font-bold text-earth-800 font-title">理念課表 ( 一晚 19:00~21:00 )</h2>
-                        </div>
-                    </div>
+                <!-- 白底區塊 1：理念課表 & 戶外實踐活動 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-earth-200/70 space-y-8">
 
-                    <div class="mb-4 text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200/80 rounded-xl px-3.5 py-3 space-y-2">
-                        <div class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-circle-info text-rose-600 shrink-0"></i>
-                            <span>半年 10堂課、僅開放 廣論學員 報名</span>
-                        </div>
-                        <div class="pt-2 border-t border-rose-200/70 space-y-1.5 text-xs sm:text-sm font-semibold text-rose-800">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="flex items-center gap-1.5">
-                                    <i class="fa-solid fa-location-dot text-rose-600 shrink-0"></i>
-                                    <span>主場：台中學苑、區域教室</span>
+                    <!-- Section: 理念課程 -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-earth-200 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-table-list text-forest-600 text-lg"></i>
+                                <h2 class="text-lg font-bold text-earth-800 font-title">理念課表 ( 一晚 19:00~21:00 )</h2>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="sm:hidden text-xs font-medium text-amberTea-700 bg-amberTea-100 px-2.5 py-1 rounded-full">
+                                    實體主場：台中學苑
                                 </span>
-                                <button type="button" id="open-classroom-btn"
-                                    class="inline-flex items-center gap-1 bg-white hover:bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-rose-300 shadow-xs transition-all cursor-pointer">
-                                    <i class="fa-solid fa-tv text-[10px]"></i>
-                                    <span>連線教室</span>
-                                </button>
-                            </div>
-                            <div class="flex items-start gap-1.5">
-                                <i class="fa-solid fa-phone text-rose-600 mt-0.5 shrink-0"></i>
-                                <span>聯繫窗口：台中慈心全職 李怡霈<br class="sm:hidden"> <span class="sm:ml-1">04-37069300 #622200</span></span>
+                                <span class="text-xs font-medium text-forest-700 bg-forest-100 px-2.5 py-1 rounded-full">
+                                    半年 10堂課
+                                </span>
                             </div>
                         </div>
-                    </div>
 
-                    <p class="mb-4 text-xs sm:text-sm text-earth-700 leading-relaxed bg-forest-50/70 border border-forest-500/20 rounded-xl px-3.5 py-2.5">
-                        慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。
-                    </p>
+                        <!-- 紅色提示方塊：整合報名資格、主場連線與聯繫窗口 -->
+                        <div class="mb-4 text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200/80 rounded-xl px-3.5 py-3 space-y-2">
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info text-rose-600 shrink-0"></i>
+                                <span>僅開放 廣論學員 報名</span>
+                            </div>
+                            <div class="pt-2 border-t border-rose-200/70 space-y-1.5 text-xs sm:text-sm font-semibold text-rose-800">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-location-dot text-rose-600 shrink-0"></i>
+                                        <span>主場：台中學苑、區域教室連線學習</span>
+                                    </span>
+                                    <button type="button" id="open-classroom-btn"
+                                        class="inline-flex items-center gap-1 bg-white hover:bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-rose-300 shadow-xs transition-all cursor-pointer">
+                                        <i class="fa-solid fa-tv text-[10px]"></i>
+                                        <span>連線教室</span>
+                                    </button>
+                                </div>
+                                <div class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-phone text-rose-600 mt-0.5 shrink-0"></i>
+                                    <span>聯繫窗口：台中慈心全職 李怡霈<br class="sm:hidden"> <span class="sm:ml-1">04-37069300 #622200</span></span>
+                                </div>
+                            </div>
+                        </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-earth-200 shadow-sm bg-white">
-                        <table class="w-full text-center border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="bg-earth-100 text-earth-800 font-bold border-b border-earth-200">
-                                    <th class="py-3 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap tracking-widest">堂 數</th>
-                                    <th class="py-3 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap tracking-widest">上課日期</th>
-                                    <th class="py-3 px-3 sm:px-4 tracking-widest">主 題</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-earth-200 text-earth-900">
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第一堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">1/04 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">上師2016-慈心20週年 開示學習</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第二堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">1/18 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">AI開發體驗活動-初階</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第三堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">2/15 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">綠色保育</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第四堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">3/15(一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">慈心未亮之地-高美計畫</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第五堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">3/29(一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">淨塑理念-解開塑縛</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第六堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">4/12 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">AI開發體驗活動-進階</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第七堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">4/26 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">原生植物</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第八堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">5/10 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">上師2016-慈心20週年 開示學習</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第九堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">5/24 (一)</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">上師2016-慈心20週年 開示學習</td>
-                                </tr>
-                                <tr class="hover:bg-earth-50/80 transition-colors text-earth-900">
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第十堂</td>
-                                    <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">6/06 (日) 整天</td>
-                                    <td class="py-2.5 px-3 sm:px-4 font-medium">
-                                        <span class="inline-flex flex-wrap items-center justify-center gap-2">
-                                            <span>結業典禮</span>
-                                            <span class="inline-flex items-center gap-1 bg-amber-300 text-earth-900 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-bold shadow-xs">
-                                                <i class="fa-solid fa-location-dot text-rose-600"></i>
-                                                <span>關西慈心農場</span>
+                        <p class="mb-4 text-xs sm:text-sm text-earth-700 leading-relaxed bg-forest-50/70 border border-forest-500/20 rounded-xl px-3.5 py-2.5">
+                            慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。
+                        </p>
+
+                        <div class="overflow-x-auto rounded-2xl border border-earth-200 shadow-sm bg-white">
+                            <table class="w-full text-center border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-earth-100 text-earth-800 font-bold border-b border-earth-200">
+                                        <th class="py-3 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap tracking-widest">堂 數</th>
+                                        <th class="py-3 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap tracking-widest">上課日期</th>
+                                        <th class="py-3 px-3 sm:px-4 tracking-widest">主 題</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-earth-200 text-earth-900">
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第一堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">1/04 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">上師2016-慈心20週年 開示學習</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第二堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">1/18 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">AI開發體驗活動-初階</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第三堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">2/15 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">綠色保育</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第四堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">3/15(一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">慈心未亮之地-高美計畫</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第五堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">3/29(一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">淨塑理念-解開塑縛</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第六堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">4/12 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">AI開發體驗活動-進階</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第七堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">4/26 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">原生植物</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第八堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">5/10 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">上師2016-慈心20週年 開示學習</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第九堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">5/24 (一)</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">上師2016-慈心20週年 開示學習</td>
+                                    </tr>
+                                    <tr class="hover:bg-earth-50/80 transition-colors text-earth-900">
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 font-medium whitespace-nowrap">第十堂</td>
+                                        <td class="py-2.5 px-3 sm:px-4 border-r border-earth-200 whitespace-nowrap">6/06 (日) 整天</td>
+                                        <td class="py-2.5 px-3 sm:px-4 font-medium">
+                                            <span class="inline-flex flex-wrap items-center justify-center gap-2">
+                                                <span>結業典禮</span>
+                                                <span class="inline-flex items-center gap-1 bg-amber-300 text-earth-900 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-bold shadow-xs">
+                                                    <i class="fa-solid fa-location-dot text-rose-600"></i>
+                                                    <span>關西慈心農場</span>
+                                                </span>
                                             </span>
-                                        </span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Section: 戶外實踐活動 -->
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-earth-200 mb-3">
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-tree text-forest-600 text-lg"></i>
-                            <h2 class="text-lg font-bold text-earth-800 font-title">戶外實踐活動</h2>
-                        </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amberTea-700 bg-amberTea-100 px-2.5 py-1 rounded-full">
-                            <span class="w-2 h-2 rounded-full bg-amberTea-500 animate-pulse"></span>
-                            開放報名 ing
-                        </span>
-                    </div>
-
-                    <p class="mb-4 text-xs sm:text-sm font-bold text-amberTea-700 bg-amberTea-100/70 border border-amberTea-500/30 rounded-xl px-3.5 py-2 flex items-start gap-1.5">
-                        <i class="fa-solid fa-circle-info text-amberTea-600 mt-0.5 shrink-0"></i>
-                        <span>理念學習同時搭配各主題實踐承擔、體驗活動，陸續開放報名</span>
-                    </p>
-
-                    <div class="bg-amberTea-100/40 border border-amberTea-500/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="w-full space-y-2.5 text-left">
-                            <div class="flex flex-wrap items-center justify-start gap-2">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amberTea-100 text-amberTea-700">
-                                    <i class="fa-solid fa-mug-hot"></i> 手作體驗
-                                </span>
-                            </div>
-                            <h3 class="text-base sm:text-lg font-bold text-earth-900 font-title leading-snug">
-                                1/16 (六) 掏心柑，封茶香｜客家酸柑茶手作體驗與蔬食饗宴
-                            </h3>
-                            <p class="text-xs sm:text-sm text-earth-700 leading-relaxed">
-                                苑裡謝美妹師姐，以自然農法栽種的虎頭柑 (年柑、酸柑)，結合客家先民的智慧，邀您親手製作、走進酸柑茶的工藝、風味到延續客家文化。中午蔬食宴～禪廚蔬食餐廳，於2025年榮獲「綠・蔬食評鑑指南」一星餐廳，經過「苗栗頭屋」絕不能錯過！
-                            </p>
-<!-- 新增：勾選後展開的參加人數下拉選單 -->
-                                <div id="event-2-count-wrapper" class="hidden mt-3.5 pt-3 border-t border-amberTea-500/25 flex flex-wrap items-center justify-between gap-2">
-                                    <label for="event-2-count" class="text-xs sm:text-sm font-bold text-amberTea-700 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-user-plus"></i>
-                                        <span>參加人數 (含本人) <span class="text-rose-500">*</span></span>
-                                    </label>
-                                    <div class="relative">
-                                        <select id="event-2-count" name="event2Count"
-                                            class="bg-white border-2 border-amberTea-500/40 text-earth-900 text-xs sm:text-sm font-bold rounded-xl pl-3.5 pr-9 py-1.5 appearance-none focus:outline-none focus:ring-2 focus:ring-amberTea-500 cursor-pointer">
-                                            <option value="1">1 人</option>
-                                            <option value="2">2 人</option>
-                                            <option value="3">3 人</option>
-                                            <option value="4">4 人</option>
-                                            <option value="5">5 人</option>
-                                            <option value="6">6 人</option>
-                                            <option value="7">7 人</option>
-                                            <option value="8">8 人</option>
-                                            <option value="9">9 人</option>
-                                            <option value="10">10 人</option>
-                                        </select>
-                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-amberTea-700">
-                                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </label>
-
-                            <div class="space-y-1.5 text-xs sm:text-sm text-earth-800 pt-1">
-                                <div class="flex items-start gap-2">
-                                    <i class="fa-regular fa-clock fa-fw text-amberTea-600 mt-1 shrink-0"></i>
-                                    <span class="font-bold shrink-0">時間｜</span>
-                                    <span class="flex-1">09:30-14:00</span>
-                                </div>
-                                <div class="flex items-start gap-2">
-                                    <i class="fa-solid fa-coins fa-fw text-amberTea-600 mt-1 shrink-0"></i>
-                                    <span class="font-bold shrink-0">費用｜</span>
-                                    <span class="flex-1">1250元 (內含 禪廚．蔬食宴、酸柑茶DIY)</span>
-                                </div>
-                                <div class="flex items-start gap-2">
-                                    <i class="fa-solid fa-user-group fa-fw text-amberTea-600 mt-1 shrink-0"></i>
-                                    <span class="font-bold shrink-0">對象｜</span>
-                                    <span class="flex-1">不限身份，亦可攜眷</span>
-                                </div>
-                                <div class="flex items-start gap-2">
-                                    <i class="fa-solid fa-location-dot fa-fw text-amberTea-600 mt-1 shrink-0"></i>
-                                    <span class="font-bold text-earth-800 shrink-0">地點｜</span>
-                                    <div class="flex-1">
-                                        <span class="font-semibold text-amberTea-700 block">養茶三味 - 客家酸柑茶達人</span>
-                                        <span class="text-xs text-earth-700 block mt-0.5">(苗栗縣頭屋鄉象山村象山路20-5號)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pt-1.5 border-t border-amberTea-500/20 text-xs sm:text-sm text-earth-700">
-                                <span class="font-semibold text-earth-800">相關連結：</span>
-                                <a href="https://yong-cha.com.tw/" target="_blank" rel="noopener noreferrer"
-                                    class="text-forest-700 hover:text-forest-800 underline underline-offset-2 font-bold">
-                                    養茶三味
-                                </a>
-                                <span class="mx-1.5 text-earth-400">／</span>
-                                <a href="https://www.chanchu.com.tw/page/news/index.aspx" target="_blank" rel="noopener noreferrer"
-                                    class="text-forest-700 hover:text-forest-800 underline underline-offset-2 font-bold">
-                                    禪廚蔬食
-                                </a>
-                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-                </div>
 
-               <!-- Section: 報名表單大標題 (點擊展開/收合) -->
-                <div class="pt-2">
-                    <button type="button" id="toggle-signup-btn" aria-expanded="false"
-                        class="w-full flex items-center justify-between gap-3 bg-forest-600 hover:bg-forest-700 text-white rounded-2xl px-5 py-4 shadow-md hover:shadow-lg transition-all cursor-pointer group">
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-hand text-amber-300 text-xl"></i>
-                            <h2 class="text-xl sm:text-2xl font-extrabold font-title tracking-wide">我要報名</h2>
-                        </div>
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold bg-white/15 px-3.5 py-1.5 rounded-full border border-white/25">
-                            <span id="toggle-signup-text">點此展開填表</span>
-                            <i id="toggle-signup-icon" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- 報名欄位收合容器 (開始) -->
-                <div id="signup-fields-wrapper" class="hidden space-y-8 pt-2">
-
-                <!-- Section: 個人與班別資訊 (無數字編號) -->
-                <div>
-                    <div class="flex items-center gap-2.5 pb-3 border-b border-earth-200 mb-6">
-                        <i class="fa-solid fa-id-card text-forest-600 text-lg"></i>
-                        <h2 class="text-lg font-bold text-earth-800 font-title">基本資料與研討班別</h2>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- 姓名 -->
-                        <div class="space-y-1.5 md:col-span-2">
-                            <label for="applicant-name" class="block text-sm font-bold text-earth-800">
-                                姓名 <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <input type="text" id="applicant-name" name="name" placeholder="請輸入您的真實姓名" maxlength="30" autocomplete="name" required
-                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-forest-600">
-                                    <i class="fa-regular fa-user"></i>
-                                </div>
+                    <!-- Section: 戶外實踐活動 -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-earth-200 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-tree text-forest-600 text-lg"></i>
+                                <h2 class="text-lg font-bold text-earth-800 font-title">戶外實踐活動</h2>
                             </div>
-                            <p id="name-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
-                                <i class="fa-solid fa-circle-exclamation"></i> 請輸入您的姓名
-                            </p>
-                        </div>
-
-                        <!-- 區域 -->
-                        <div class="space-y-1.5 md:col-span-2">
-                            <label for="region" class="block text-sm font-bold text-earth-800">
-                                區域 <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <select id="region" name="region" required
-                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                    <option value="" disabled selected>請選擇所屬區域</option>
-                                    <option value="中苑本部">中苑本部</option>
-                                    <option value="忠明">忠明</option>
-                                    <option value="昌平">昌平</option>
-                                    <option value="大里">大里</option>
-                                    <option value="豐原">豐原</option>
-                                    <option value="南投">南投</option>
-                                    <option value="清水支苑">清水支苑</option>
-                                    <option value="彰化支苑">彰化支苑</option>
-                                </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
-                                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                                </div>
-                            </div>
-                            <p id="region-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
-                                <i class="fa-solid fa-circle-exclamation"></i> 請選擇您的所屬區域
-                            </p>
-                        </div>
-
-                        <!-- 上課地點 (條件式顯示) -->
-                        <div id="location-container" class="space-y-1.5 md:col-span-2 hidden">
-                            <label for="location" class="block text-sm font-bold text-earth-800">
-                                上課地點 <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <select id="location" name="location"
-                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                    <option value="" disabled selected>請先選擇區域</option>
-                                </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
-                                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                                </div>
-                            </div>
-                            <p id="location-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
-                                <i class="fa-solid fa-circle-exclamation"></i> 請選擇您的上課地點
-                            </p>
-                        </div>
-
-                        <!-- 研討班別 -->
-                        <div class="space-y-2 md:col-span-2 bg-rose-50/70 border border-rose-200 rounded-2xl p-4 sm:p-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 border border-rose-200 px-3 py-1 rounded-xl text-sm font-bold">
-                                    研討班別 <span class="text-rose-600">*</span>
-                                </span>
-                                <!-- Class Preview Badge -->
-                                <div id="class-preview" class="inline-flex items-center gap-1.5 bg-forest-100 text-forest-700 px-3 py-1 rounded-full text-xs font-bold border border-forest-500/20 shadow-sm transition-all">
-                                    <i class="fa-solid fa-graduation-cap"></i>
-                                    <span>班別預覽：未完成選擇</span>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                                <!-- 年度 -->
-                                <div>
-                                    <label for="class-year" class="block text-xs font-medium text-earth-600 mb-1">年度</label>
-                                    <div class="relative">
-                                        <select id="class-year" name="classYear" required
-                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                            <option value="" disabled selected>請選擇年度</option>
-                                            <option value="15">15</option>
-                                            <option value="16">16</option>
-                                            <option value="17">17</option>
-                                            <option value="18">18</option>
-                                            <option value="19">19</option>
-                                            <option value="20">20</option>
-                                            <option value="21">21</option>
-                                            <option value="22">22</option>
-                                            <option value="23">23</option>
-                                            <option value="24">24</option>
-                                            <option value="25">25</option>
-                                            <option value="26">26</option>
-                                        </select>
-                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
-                                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 系列 -->
-                                <div>
-                                    <label for="class-series" class="block text-xs font-medium text-earth-600 mb-1">系列</label>
-                                    <div class="relative">
-                                        <select id="class-series" name="classSeries" required
-                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                            <option value="" disabled selected>請選擇系列</option>
-                                            <option value="春">春</option>
-                                            <option value="秋">秋</option>
-                                            <option value="增">增</option>
-                                            <option value="善">善</option>
-                                            <option value="備">備</option>
-                                            <option value="宗">宗</option>
-                                        </select>
-                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
-                                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 班級 -->
-                                <div>
-                                    <label for="class-num" class="block text-xs font-medium text-earth-600 mb-1">班級 (3位數)</label>
-                                    <input type="text" id="class-num" name="classNum" placeholder="例如：002" maxlength="3" inputmode="numeric" autocomplete="off" required
-                                        class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                </div>
-                            </div>
-                            <p id="class-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
-                                <i class="fa-solid fa-circle-exclamation"></i> 班級須為剛好 3 位數字（不可少於或超過 3 位，例如：002）
-                            </p>
-                        </div>
-
-                        <!-- 聯繫電話 -->
-                        <div class="space-y-1.5">
-                            <label for="phone" class="block text-sm font-bold text-earth-800">
-                                聯繫電話 <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <input type="tel" id="phone" name="phone" placeholder="09XX-XXXXXX" maxlength="11" inputmode="tel" autocomplete="tel" required
-                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-earth-600">
-                                    <i class="fa-solid fa-mobile-screen-button"></i>
-                                </div>
-                            </div>
-                            <p id="phone-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
-                                <i class="fa-solid fa-circle-exclamation"></i> 請輸入正確的手機號碼格式 (如 0912-345678)
-                            </p>
-                        </div>
-
-                        <!-- LINE ID -->
-                        <div class="space-y-1.5">
-                            <label for="line-id" class="block text-sm font-bold text-earth-800">
-                                LINE ID <span class="text-xs font-normal text-earth-600">(選填)</span>
-                            </label>
-                            <div class="relative">
-                                <input type="text" id="line-id" name="lineId" placeholder="輸入ID，以利活動聯繫" maxlength="50" autocomplete="off"
-                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-600">
-                                    <i class="fa-brands fa-line text-lg"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 電子信箱 (Email) -->
-                        <div class="space-y-1.5 md:col-span-2">
-                            <label for="email" class="block text-sm font-bold text-earth-800">
-                                電子信箱 (Email) <span class="text-xs font-normal text-forest-700">（填寫後可自動寄送報名回條至信箱）</span>
-                            </label>
-                            <div class="relative">
-                                <input type="email" id="email" name="email" placeholder="example@gmail.com" maxlength="100" autocomplete="email"
-                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
-                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-forest-600">
-                                    <i class="fa-regular fa-envelope"></i>
-                                </div>
-                            </div>
-                            <p id="email-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
-                                <i class="fa-solid fa-circle-exclamation"></i> 請輸入有效的電子信箱格式
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section: 報名項目選單 (無數字編號) -->
-                <div>
-                    <div class="flex items-center gap-2.5 pb-3 border-b border-earth-200 mb-4">
-                        <i class="fa-solid fa-calendar-check text-forest-600 text-lg"></i>
-                        <h2 class="text-lg font-bold text-earth-800 font-title">
-                            我要報名 <span class="text-rose-500 text-sm font-normal">（可複選，至少勾選一項 *）</span>
-                        </h2>
-                    </div>
-
-                    <p id="events-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mb-3">
-                        <i class="fa-solid fa-circle-exclamation"></i> 請至少勾選一項欲報名的活動
-                    </p>
-
-                    <div class="grid grid-cols-1 gap-4">
-                        
-                        <!-- Event 1 Card -->
-                        <label class="event-card relative bg-earth-50/50 border-2 border-earth-200 rounded-2xl p-4 sm:p-5 cursor-pointer hover:border-forest-500/50 flex items-start gap-4">
-                            <input type="checkbox" name="events" value="1/4(一)起~慈心理念班" class="sr-only event-checkbox">
-                            <div class="checkbox-custom w-6 h-6 rounded-lg border-2 border-earth-300 bg-white flex items-center justify-center text-white shrink-0 mt-0.5">
-                                <i class="fa-solid fa-check text-xs transition-transform transform scale-0"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-forest-100 text-forest-700">
-                                        <i class="fa-solid fa-book-open"></i> 慈心人的基礎功
-                                    </span>
-                                    <span class="text-xs font-semibold text-earth-600 bg-earth-200/60 px-2 py-0.5 rounded-full">
-                                        半年 10堂課
-                                    </span>
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-earth-900 mt-2 font-title">
-                                    1/4(一)起 ~ 慈心理念班
-                                </h3>
-                                <p class="text-xs sm:text-sm text-earth-600 mt-1 leading-relaxed">
-                                    慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。
-                                </p>
-                            </div>
-                        </label>
-
-                        <!-- Event 2 Card -->
-                        <label id="event-2-card" class="event-card relative bg-earth-50/50 border-2 border-earth-200 rounded-2xl p-4 sm:p-5 cursor-pointer hover:border-forest-500/50 flex items-start gap-4">
-                            <input type="checkbox" name="events" value="1/16 (六) 掏心柑，封茶香 客家酸柑茶手作體驗與蔬食饗宴" class="sr-only event-checkbox">
-                            <div id="event-2-checkbox-box" class="checkbox-custom w-6 h-6 rounded-lg border-2 border-earth-300 bg-white flex items-center justify-center text-white shrink-0 mt-0.5">
-                                <i class="fa-solid fa-check text-xs transition-transform transform scale-0"></i>
-                            </div>
-                            <span id="event-2-full-badge" class="hidden shrink-0 mt-0.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span>已額滿！</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amberTea-700 bg-amberTea-100 px-2.5 py-1 rounded-full">
+                                <span class="w-2 h-2 rounded-full bg-amberTea-500 animate-pulse"></span>
+                                開放報名 ing
                             </span>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
+                        </div>
+
+                        <p class="mb-4 text-xs sm:text-sm font-bold text-amberTea-700 bg-amberTea-100/70 border border-amberTea-500/30 rounded-xl px-3.5 py-2 flex items-start gap-1.5">
+                            <i class="fa-solid fa-circle-info text-amberTea-600 mt-0.5 shrink-0"></i>
+                            <span>理念學習同時搭配各主題實踐承擔、體驗活動，陸續開放報名</span>
+                        </p>
+
+                        <div class="bg-amberTea-100/40 border border-amberTea-500/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="w-full space-y-2.5 text-left">
+                                <div class="flex flex-wrap items-center justify-start gap-2">
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amberTea-100 text-amberTea-700">
                                         <i class="fa-solid fa-mug-hot"></i> 手作體驗
                                     </span>
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span id="quota-badge" class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 border border-rose-200 px-2.5 py-0.5 rounded-full">
-                                            <i class="fa-solid fa-users text-[10px]"></i>
-                                            <span id="quota-text">剩餘 40 / 40 位</span>
-                                        </span>
-                                        <span id="quota-sync-status" class="text-[11px] text-earth-600 font-medium">即時同步中</span>
-                                    </div>
                                 </div>
-                                <h3 class="text-base sm:text-lg font-bold text-earth-900 mt-2 font-title leading-snug">
+                                <h3 class="text-base sm:text-lg font-bold text-earth-900 font-title leading-snug">
                                     1/16 (六) 掏心柑，封茶香｜客家酸柑茶手作體驗與蔬食饗宴
                                 </h3>
-                                <p class="text-xs sm:text-sm text-earth-600 mt-1.5 leading-relaxed">
-                                    結合苑裡謝美妹師姐的虎頭柑，結合客家先民的智慧，親手製作、走進酸柑茶的工藝、風味到文化精神。並享用天然蔬果作為食材的「禪廚蔬食」饗宴。
+                                <p class="text-xs sm:text-sm text-earth-700 leading-relaxed">
+                                    苑裡謝美妹師姐，以自然農法栽種的虎頭柑 (年柑、酸柑)，結合客家先民的智慧，邀您親手製作、走進酸柑茶的工藝、風味到延續客家文化。中午蔬食宴～禪廚蔬食餐廳，於2025年榮獲「綠・蔬食評鑑指南」一星餐廳，經過「苗栗頭屋」絕不能錯過！
                                 </p>
+                                <div class="space-y-1.5 text-xs sm:text-sm text-earth-800 pt-1">
+                                    <div class="flex items-start gap-2">
+                                        <i class="fa-regular fa-clock fa-fw text-amberTea-600 mt-1 shrink-0"></i>
+                                        <span class="font-bold shrink-0">時間｜</span>
+                                        <span class="flex-1">09:30-14:00</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fa-solid fa-coins fa-fw text-amberTea-600 mt-1 shrink-0"></i>
+                                        <span class="font-bold shrink-0">費用｜</span>
+                                        <span class="flex-1">1250元 (內含 禪廚．蔬食宴、酸柑茶DIY)</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fa-solid fa-user-group fa-fw text-amberTea-600 mt-1 shrink-0"></i>
+                                        <span class="font-bold shrink-0">對象｜</span>
+                                        <span class="flex-1">不限身份，亦可攜眷</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i class="fa-solid fa-location-dot fa-fw text-amberTea-600 mt-1 shrink-0"></i>
+                                        <span class="font-bold text-earth-800 shrink-0">地點｜</span>
+                                        <div class="flex-1">
+                                            <span class="font-semibold text-amberTea-700 block">養茶三味 - 客家酸柑茶達人</span>
+                                            <span class="text-xs text-earth-700 block mt-0.5">(苗栗縣頭屋鄉象山村象山路20-5號)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-1.5 border-t border-amberTea-500/20 text-xs sm:text-sm text-earth-700">
+                                    <span class="font-semibold text-earth-800">相關連結：</span>
+                                    <a href="https://yong-cha.com.tw/" target="_blank" rel="noopener noreferrer"
+                                        class="text-forest-700 hover:text-forest-800 underline underline-offset-2 font-bold">
+                                        養茶三味
+                                    </a>
+                                    <span class="mx-1.5 text-earth-400">／</span>
+                                    <a href="https://www.chanchu.com.tw/page/news/index.aspx" target="_blank" rel="noopener noreferrer"
+                                        class="text-forest-700 hover:text-forest-800 underline underline-offset-2 font-bold">
+                                        禪廚蔬食
+                                    </a>
+                                </div>
                             </div>
-                        </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 白底區塊 2：報名填寫區（含「我要報名」展開按鈕與完整填表欄位） -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-earth-200/70 space-y-8">
+
+                    <!-- Section: 報名表單大標題 (點擊展開/收合) -->
+                    <div>
+                        <button type="button" id="toggle-signup-btn" aria-expanded="false"
+                            class="w-full flex items-center justify-between gap-3 bg-forest-600 hover:bg-forest-700 text-white rounded-2xl px-5 py-4 shadow-md hover:shadow-lg transition-all cursor-pointer group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-hand text-amber-300 text-xl"></i>
+                                <h2 class="text-xl sm:text-2xl font-extrabold font-title tracking-wide">我要報名</h2>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold bg-white/15 px-3.5 py-1.5 rounded-full border border-white/25">
+                                <span id="toggle-signup-text">點此展開填表</span>
+                                <i id="toggle-signup-icon" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- 報名欄位收合容器 (開始) -->
+                    <div id="signup-fields-wrapper" class="hidden space-y-8">
+
+                        <!-- Section: 個人與班別資訊 -->
+                        <div>
+                            <div class="flex items-center gap-2.5 pb-3 border-b border-earth-200 mb-6">
+                                <i class="fa-solid fa-id-card text-forest-600 text-lg"></i>
+                                <h2 class="text-lg font-bold text-earth-800 font-title">基本資料與研討班別</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 姓名 -->
+                                <div class="space-y-1.5 md:col-span-2">
+                                    <label for="applicant-name" class="block text-sm font-bold text-earth-800">
+                                        姓名 <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input type="text" id="applicant-name" name="name" placeholder="請輸入您的真實姓名" maxlength="30" autocomplete="name" required
+                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-forest-600">
+                                            <i class="fa-regular fa-user"></i>
+                                        </div>
+                                    </div>
+                                    <p id="name-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> 請輸入您的姓名
+                                    </p>
+                                </div>
+
+                                <!-- 區域 -->
+                                <div class="space-y-1.5 md:col-span-2">
+                                    <label for="region" class="block text-sm font-bold text-earth-800">
+                                        區域 <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select id="region" name="region" required
+                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                            <option value="" disabled selected>請選擇所屬區域</option>
+                                            <option value="中苑本部">中苑本部</option>
+                                            <option value="忠明">忠明</option>
+                                            <option value="昌平">昌平</option>
+                                            <option value="大里">大里</option>
+                                            <option value="豐原">豐原</option>
+                                            <option value="南投">南投</option>
+                                            <option value="清水支苑">清水支苑</option>
+                                            <option value="彰化支苑">彰化支苑</option>
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </div>
+                                    </div>
+                                    <p id="region-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> 請選擇您的所屬區域
+                                    </p>
+                                </div>
+
+                                <!-- 上課地點 (條件式顯示) -->
+                                <div id="location-container" class="space-y-1.5 md:col-span-2 hidden">
+                                    <label for="location" class="block text-sm font-bold text-earth-800">
+                                        上課地點 <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select id="location" name="location"
+                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                            <option value="" disabled selected>請先選擇區域</option>
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </div>
+                                    </div>
+                                    <p id="location-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> 請選擇您的上課地點
+                                    </p>
+                                </div>
+
+                                <!-- 研討班別 -->
+                                <div class="space-y-2 md:col-span-2 bg-rose-50/70 border border-rose-200 rounded-2xl p-4 sm:p-5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 border border-rose-200 px-3 py-1 rounded-xl text-sm font-bold">
+                                            研討班別 <span class="text-rose-600">*</span>
+                                        </span>
+                                        <!-- Class Preview Badge -->
+                                        <div id="class-preview" class="inline-flex items-center gap-1.5 bg-forest-100 text-forest-700 px-3 py-1 rounded-full text-xs font-bold border border-forest-500/20 shadow-sm transition-all">
+                                            <i class="fa-solid fa-graduation-cap"></i>
+                                            <span>班別預覽：未完成選擇</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                                        <!-- 年度 -->
+                                        <div>
+                                            <label for="class-year" class="block text-xs font-medium text-earth-600 mb-1">年度</label>
+                                            <div class="relative">
+                                                <select id="class-year" name="classYear" required
+                                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                                    <option value="" disabled selected>請選擇年度</option>
+                                                    <option value="15">15</option>
+                                                    <option value="16">16</option>
+                                                    <option value="17">17</option>
+                                                    <option value="18">18</option>
+                                                    <option value="19">19</option>
+                                                    <option value="20">20</option>
+                                                    <option value="21">21</option>
+                                                    <option value="22">22</option>
+                                                    <option value="23">23</option>
+                                                    <option value="24">24</option>
+                                                    <option value="25">25</option>
+                                                    <option value="26">26</option>
+                                                </select>
+                                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
+                                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 系列 -->
+                                        <div>
+                                            <label for="class-series" class="block text-xs font-medium text-earth-600 mb-1">系列</label>
+                                            <div class="relative">
+                                                <select id="class-series" name="classSeries" required
+                                                    class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                                    <option value="" disabled selected>請選擇系列</option>
+                                                    <option value="春">春</option>
+                                                    <option value="秋">秋</option>
+                                                    <option value="增">增</option>
+                                                    <option value="善">善</option>
+                                                    <option value="備">備</option>
+                                                    <option value="宗">宗</option>
+                                                </select>
+                                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-earth-600">
+                                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 班級 -->
+                                        <div>
+                                            <label for="class-num" class="block text-xs font-medium text-earth-600 mb-1">班級 (3位數)</label>
+                                            <input type="text" id="class-num" name="classNum" placeholder="例如：002" maxlength="3" inputmode="numeric" autocomplete="off" required
+                                                class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                        </div>
+                                    </div>
+                                    <p id="class-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> 班級須為剛好 3 位數字（不可少於或超過 3 位，例如：002）
+                                    </p>
+                                </div>
+
+                                <!-- 聯繫電話 -->
+                                <div class="space-y-1.5">
+                                    <label for="phone" class="block text-sm font-bold text-earth-800">
+                                        聯繫電話 <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input type="tel" id="phone" name="phone" placeholder="09XX-XXXXXX" maxlength="11" inputmode="tel" autocomplete="tel" required
+                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-earth-600">
+                                            <i class="fa-solid fa-mobile-screen-button"></i>
+                                        </div>
+                                    </div>
+                                    <p id="phone-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> 請輸入正確的手機號碼格式 (如 0912-345678)
+                                    </p>
+                                </div>
+
+                                <!-- LINE ID -->
+                                <div class="space-y-1.5">
+                                    <label for="line-id" class="block text-sm font-bold text-earth-800">
+                                        LINE ID <span class="text-xs font-normal text-earth-600">(選填)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input type="text" id="line-id" name="lineId" placeholder="輸入ID，以利活動聯繫" maxlength="50" autocomplete="off"
+                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-600">
+                                            <i class="fa-brands fa-line text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 電子信箱 (Email) -->
+                                <div class="space-y-1.5 md:col-span-2">
+                                    <label for="email" class="block text-sm font-bold text-earth-800">
+                                        電子信箱 (Email) <span class="text-xs font-normal text-forest-700">（填寫後可自動寄送報名回條至信箱）</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input type="email" id="email" name="email" placeholder="example@gmail.com" maxlength="100" autocomplete="email"
+                                            class="w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:bg-white transition-all">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-forest-600">
+                                            <i class="fa-regular fa-envelope"></i>
+                                        </div>
+                                    </div>
+                                    <p id="email-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mt-1">
+                                        <i class="fa-solid fa-circle-exclamation"></i> 請輸入有效的電子信箱格式
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: 報名項目選單 -->
+                        <div>
+                            <div class="flex items-center gap-2.5 pb-3 border-b border-earth-200 mb-4">
+                                <i class="fa-solid fa-calendar-check text-forest-600 text-lg"></i>
+                                <h2 class="text-lg font-bold text-earth-800 font-title">
+                                    我要報名 <span class="text-rose-500 text-sm font-normal">（可複選，至少勾選一項 *）</span>
+                                </h2>
+                            </div>
+
+                            <p id="events-error" class="text-xs text-rose-500 hidden flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-circle-exclamation"></i> 請至少勾選一項欲報名的活動
+                            </p>
+
+                            <div class="grid grid-cols-1 gap-4">
+                                
+                                <!-- Event 1 Card -->
+                                <label class="event-card relative bg-earth-50/50 border-2 border-earth-200 rounded-2xl p-4 sm:p-5 cursor-pointer hover:border-forest-500/50 flex items-start gap-4">
+                                    <input type="checkbox" name="events" value="1/4(一)起~慈心理念班" class="sr-only event-checkbox">
+                                    <div class="checkbox-custom w-6 h-6 rounded-lg border-2 border-earth-300 bg-white flex items-center justify-center text-white shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-xs transition-transform transform scale-0"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-forest-100 text-forest-700">
+                                                <i class="fa-solid fa-book-open"></i> 慈心人的基礎功
+                                            </span>
+                                            <span class="text-xs font-semibold text-earth-600 bg-earth-200/60 px-2 py-0.5 rounded-full">
+                                                半年 10堂課
+                                            </span>
+                                        </div>
+                                        <h3 class="text-base sm:text-lg font-bold text-earth-900 mt-2 font-title">
+                                            1/4(一)起 ~ 慈心理念班
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-earth-600 mt-1 leading-relaxed">
+                                            慈心基金會邁入30週年，依著師父的慈悲心開展出有機、綠保、蔬食、淨塑等多面向的環境守護行動，邀您深入學習師父的慈悲心意，長養你我心中的慈心。
+                                        </p>
+                                    </div>
+                                </label>
+
+                                <!-- Event 2 Card -->
+                                <label id="event-2-card" class="event-card relative bg-earth-50/50 border-2 border-earth-200 rounded-2xl p-4 sm:p-5 cursor-pointer hover:border-forest-500/50 flex items-start gap-4">
+                                    <input type="checkbox" name="events" value="1/16 (六) 掏心柑，封茶香 客家酸柑茶手作體驗與蔬食饗宴" class="sr-only event-checkbox">
+                                    <div id="event-2-checkbox-box" class="checkbox-custom w-6 h-6 rounded-lg border-2 border-earth-300 bg-white flex items-center justify-center text-white shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-xs transition-transform transform scale-0"></i>
+                                    </div>
+                                    <span id="event-2-full-badge" class="hidden shrink-0 mt-0.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs">
+                                        <i class="fa-solid fa-ban text-[10px]"></i>
+                                        <span>已額滿！</span>
+                                    </span>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amberTea-100 text-amberTea-700">
+                                                <i class="fa-solid fa-mug-hot"></i> 手作體驗
+                                            </span>
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <span id="quota-badge" class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 border border-rose-200 px-2.5 py-0.5 rounded-full">
+                                                    <i class="fa-solid fa-users text-[10px]"></i>
+                                                    <span id="quota-text">剩餘 40 / 40 位</span>
+                                                </span>
+                                                <span id="quota-sync-status" class="text-[11px] text-earth-600 font-medium">即時同步中</span>
+                                            </div>
+                                        </div>
+                                        <h3 class="text-base sm:text-lg font-bold text-earth-900 mt-2 font-title leading-snug">
+                                            1/16 (六) 掏心柑，封茶香｜客家酸柑茶手作體驗與蔬食饗宴
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-earth-600 mt-1.5 leading-relaxed">
+                                            苑裡謝美妹師姐，以自然農法栽種的虎頭柑 (年柑、酸柑)，結合客家先民的智慧，邀您親手製作、走進酸柑茶的工藝、風味到延續客家文化。中午蔬食宴～禪廚蔬食餐廳，於2025年榮獲「綠・蔬食評鑑指南」一星餐廳，經過「苗栗頭屋」絕不能錯過！
+                                        </p>
+
+                                        <!-- 勾選後展開的參加人數下拉選單 -->
+                                        <div id="event-2-count-wrapper" class="hidden mt-3.5 pt-3 border-t border-amberTea-500/25 flex flex-wrap items-center justify-between gap-2">
+                                            <label for="event-2-count" class="text-xs sm:text-sm font-bold text-amberTea-700 flex items-center gap-1.5">
+                                                <i class="fa-solid fa-user-plus"></i>
+                                                <span>參加人數 (含本人) <span class="text-rose-500">*</span></span>
+                                            </label>
+                                            <div class="relative">
+                                                <select id="event-2-count" name="event2Count"
+                                                    class="bg-white border-2 border-amberTea-500/40 text-earth-900 text-xs sm:text-sm font-bold rounded-xl pl-3.5 pr-9 py-1.5 appearance-none focus:outline-none focus:ring-2 focus:ring-amberTea-500 cursor-pointer">
+                                                    <option value="1">1 人</option>
+                                                    <option value="2">2 人</option>
+                                                    <option value="3">3 人</option>
+                                                    <option value="4">4 人</option>
+                                                    <option value="5">5 人</option>
+                                                    <option value="6">6 人</option>
+                                                    <option value="7">7 人</option>
+                                                    <option value="8">8 人</option>
+                                                    <option value="9">9 人</option>
+                                                    <option value="10">10 人</option>
+                                                </select>
+                                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-amberTea-700">
+                                                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" id="submit-btn"
+                                class="w-full bg-gradient-to-r from-forest-600 via-forest-500 to-forest-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl hover:from-forest-700 hover:to-forest-800 transition-all duration-300 flex items-center justify-center gap-2 text-base sm:text-lg">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>確認送出報名</span>
+                            </button>
+                            <p class="text-center text-xs text-earth-600 mt-3 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-forest-500"></i> 此資料僅用於活動聯繫與通知
+                            </p>
+                        </div>
 
                     </div>
+                    <!-- 報名欄位收合容器 (結束) -->
+
                 </div>
 
-                <!-- Submit Button -->
-                <div class="pt-4">
-                    <button type="submit" id="submit-btn"
-                        class="w-full bg-gradient-to-r from-forest-600 via-forest-500 to-forest-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl hover:from-forest-700 hover:to-forest-800 transition-all duration-300 flex items-center justify-center gap-2 text-base sm:text-lg">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>確認送出報名</span>
-                    </button>
-                    <p class="text-center text-xs text-earth-600 mt-3 flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-shield-halved text-forest-500"></i> 此資料僅用於活動聯繫與通知
-                    </p>
-                </div>
-</div> <!-- ⬅️ 新增這行：報名欄位收合容器 (結束) -->
-
-                <!-- Section: 活動預告 -->
-                <div class="pt-5 border-t border-earth-200 space-y-4">
+                <!-- 白底區塊 3：活動預告 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-earth-200/70 space-y-4">
                     <div class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-earth-900 font-title">
                         <i class="fa-solid fa-bullhorn text-rose-600"></i>
                         <span>活動預告</span>
@@ -667,26 +686,21 @@
                     <!-- Card 1: 2026/12/11 (五) 慈心年度廣大供養 -->
                     <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="space-y-2">
-                            <!-- 主標 -->
                             <div class="text-base sm:text-lg font-extrabold tracking-wide text-amberTea-700 font-title">
                                 2026/12/11 (五) 慈心年度廣大供養
                             </div>
-                            <!-- 副標 -->
                             <h3 class="text-base sm:text-lg font-extrabold text-forest-800 font-title leading-snug flex items-center gap-1.5">
                                 <i class="fa-solid fa-wheat-awn text-amberTea-600"></i>
                                 <span>慈心29 X 善業豐收念師恩</span>
                             </h3>
-                            <!-- 時間 -->
                             <p class="text-xs sm:text-sm text-earth-800 flex items-center gap-1.5 font-bold">
                                 <i class="fa-regular fa-clock text-amberTea-600"></i>
                                 <span>10:15-11:30</span>
                             </p>
-                            <!-- 地點 -->
                             <p class="text-xs sm:text-sm text-earth-800 flex items-center gap-1.5 font-bold">
                                 <i class="fa-solid fa-location-dot text-rose-600"></i>
                                 <span>台中學苑 12樓佛堂</span>
                             </p>
-                            <!-- 備註(移除外框+黃底) -->
                             <p class="text-xs sm:text-sm font-extrabold text-amberTea-700 flex items-center gap-1.5 pt-0.5">
                                 <i class="fa-solid fa-star text-amberTea-600 shrink-0"></i>
                                 <span>總結展覽至12/18(五)中午，歡迎隨喜看展</span>
@@ -694,7 +708,7 @@
                         </div>
                     </div>
 
-                    <!-- Card 3: 2027/03/14 (日) 田裡有腳印市集 -->
+                    <!-- Card 2: 2027/03/14 (日) 田裡有腳印市集 -->
                     <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center gap-1.5 font-title">
@@ -723,82 +737,84 @@
         </div>
 
         <!-- Receipt / Success State (Hidden by default) -->
-        <div id="receipt-card" class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-forest-500/20 hidden relative overflow-hidden">
-            <div class="absolute top-0 right-0 left-0 h-3 bg-gradient-to-r from-forest-500 via-amberTea-500 to-forest-700"></div>
-            
-            <div class="text-center space-y-3 mb-8 pt-2">
-                <div class="w-16 h-16 bg-forest-100 text-forest-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
-                    <i class="fa-solid fa-circle-check"></i>
+        <div id="receipt-card" class="space-y-6 hidden">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-forest-500/20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 left-0 h-3 bg-gradient-to-r from-forest-500 via-amberTea-500 to-forest-700"></div>
+                
+                <div class="text-center space-y-3 mb-8 pt-2">
+                    <div class="w-16 h-16 bg-forest-100 text-forest-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-earth-900 font-title">報名成功！電子回條</h2>
+                    <p class="text-sm text-earth-600">感謝您的熱情參與，我們已收到您的報名資料。</p>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-earth-900 font-title">報名成功！電子回條</h2>
-                <p class="text-sm text-earth-600">感謝您的熱情參與，我們已收到您的報名資料。</p>
+
+                <!-- Receipt Content Ticket Style -->
+                <div class="bg-earth-50 rounded-2xl p-5 sm:p-6 border border-earth-200 space-y-4 mb-8 relative">
+                    <div class="flex justify-between items-center pb-3 border-b border-earth-200">
+                        <span class="text-xs text-earth-600 font-medium">報名編號</span>
+                        <span id="receipt-id" class="text-xs font-mono font-bold text-forest-700">#CX30-0000</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="sm:col-span-2">
+                            <span class="text-xs text-earth-600 block">姓名</span>
+                            <span id="receipt-name" class="font-bold text-earth-900">--</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-earth-600 block">所屬區域</span>
+                            <span id="receipt-region" class="font-bold text-earth-800">--</span>
+                        </div>
+                        <div id="receipt-location-wrapper">
+                            <span class="text-xs text-earth-600 block">上課地點</span>
+                            <span id="receipt-location" class="font-bold text-earth-800">--</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-earth-600 block">研討班別</span>
+                            <span id="receipt-class" class="font-bold text-forest-700">--</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-earth-600 block">聯繫電話</span>
+                            <span id="receipt-phone" class="font-bold text-earth-800">--</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-earth-600 block">LINE ID</span>
+                            <span id="receipt-line" class="font-bold text-earth-800">--</span>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-xs text-earth-600 block">電子信箱 (Email)</span>
+                            <span id="receipt-email" class="font-bold text-earth-800">--</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-earth-200">
+                        <span class="text-xs sm:text-sm text-earth-800 font-bold block mb-2">「請加入LINE群組」接收最新訊息</span>
+                        <ul id="receipt-events" class="space-y-2">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <div class="pt-3 border-t border-earth-200 flex justify-between items-center text-xs text-earth-600">
+                        <span>報名時間</span>
+                        <span id="receipt-time">--</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="copy-btn" class="flex-1 bg-amberTea-500 hover:bg-amberTea-600 text-white font-bold py-3.5 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>複製報名資訊</span>
+                    </button>
+                    <button id="reset-btn" class="flex-1 bg-forest-600 hover:bg-forest-700 text-white font-bold py-3.5 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>再填一筆報名</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- Receipt Content Ticket Style -->
-            <div class="bg-earth-50 rounded-2xl p-5 sm:p-6 border border-earth-200 space-y-4 mb-8 relative">
-                <div class="flex justify-between items-center pb-3 border-b border-earth-200">
-                    <span class="text-xs text-earth-600 font-medium">報名編號</span>
-                    <span id="receipt-id" class="text-xs font-mono font-bold text-forest-700">#CX30-0000</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                    <div class="sm:col-span-2">
-                        <span class="text-xs text-earth-600 block">姓名</span>
-                        <span id="receipt-name" class="font-bold text-earth-900">--</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-earth-600 block">所屬區域</span>
-                        <span id="receipt-region" class="font-bold text-earth-800">--</span>
-                    </div>
-                    <div id="receipt-location-wrapper">
-                        <span class="text-xs text-earth-600 block">上課地點</span>
-                        <span id="receipt-location" class="font-bold text-earth-800">--</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-earth-600 block">研討班別</span>
-                        <span id="receipt-class" class="font-bold text-forest-700">--</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-earth-600 block">聯繫電話</span>
-                        <span id="receipt-phone" class="font-bold text-earth-800">--</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-earth-600 block">LINE ID</span>
-                        <span id="receipt-line" class="font-bold text-earth-800">--</span>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <span class="text-xs text-earth-600 block">電子信箱 (Email)</span>
-                        <span id="receipt-email" class="font-bold text-earth-800">--</span>
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-earth-200">
-                    <span class="text-xs sm:text-sm text-earth-800 font-bold block mb-2">「請加入LINE群組」接收最新訊息</span>
-                    <ul id="receipt-events" class="space-y-2">
-                        <!-- Populated by JS -->
-                    </ul>
-                </div>
-
-                <div class="pt-3 border-t border-earth-200 flex justify-between items-center text-xs text-earth-600">
-                    <span>報名時間</span>
-                    <span id="receipt-time">--</span>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row gap-3">
-                <button id="copy-btn" class="flex-1 bg-amberTea-500 hover:bg-amberTea-600 text-white font-bold py-3.5 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
-                    <i class="fa-regular fa-copy"></i>
-                    <span>複製報名資訊</span>
-                </button>
-                <button id="reset-btn" class="flex-1 bg-forest-600 hover:bg-forest-700 text-white font-bold py-3.5 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
-                    <i class="fa-solid fa-user-plus"></i>
-                    <span>再填一筆報名</span>
-                </button>
-            </div>
-
-            <!-- Section: 電子回條下方活動預告 -->
-            <div class="mt-8 pt-6 border-t border-earth-200 space-y-4">
+            <!-- Section: 電子回條下方活動預告（獨立白底區塊） -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-earth-200/70 space-y-4">
                 <div class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-earth-900 font-title">
                     <i class="fa-solid fa-bullhorn text-rose-600"></i>
                     <span>活動預告</span>
@@ -807,26 +823,21 @@
                 <!-- Card 1: 2026/12/11 (五) 慈心年度廣大供養 -->
                 <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-2">
-                        <!-- 主標 -->
                         <div class="text-base sm:text-lg font-extrabold tracking-wide text-amberTea-700 font-title">
                             2026/12/11 (五) 慈心年度廣大供養
                         </div>
-                        <!-- 副標 -->
                         <h3 class="text-base sm:text-lg font-extrabold text-forest-800 font-title leading-snug flex items-center gap-1.5">
                             <i class="fa-solid fa-wheat-awn text-amberTea-600"></i>
                             <span>慈心29 X 善業豐收念師恩</span>
                         </h3>
-                        <!-- 時間 -->
                         <p class="text-xs sm:text-sm text-earth-800 flex items-center gap-1.5 font-bold">
                             <i class="fa-regular fa-clock text-amberTea-600"></i>
                             <span>10:15-11:30</span>
                         </p>
-                        <!-- 地點 -->
                         <p class="text-xs sm:text-sm text-earth-800 flex items-center gap-1.5 font-bold">
                             <i class="fa-solid fa-location-dot text-rose-600"></i>
                             <span>台中學苑 12樓佛堂</span>
                         </p>
-                        <!-- 備註 -->
                         <p class="text-xs sm:text-sm font-extrabold text-amberTea-700 flex items-center gap-1.5 pt-0.5">
                             <i class="fa-solid fa-star text-amberTea-600 shrink-0"></i>
                             <span>總結展覽至12/18(五)中午，歡迎隨喜看展</span>
@@ -1028,7 +1039,7 @@
         </div>
     </div>
 
-<!-- JavaScript Logic -->
+    <!-- JavaScript Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
@@ -1043,7 +1054,9 @@
                 '彰化支苑': ['彰化二林', '彰化三民', '彰化北斗', '彰化民族', '彰化田中', '彰化伸港', '彰化和美', '彰化員林', '彰化鹿草', '彰化鹿港', '彰化溪湖', '彰化線西', '彰化龍泉寺']
             };
 
-            // Form Elements
+            // Form & Page View Elements
+            const pageHeader = document.getElementById('page-header');
+            const inquirySection = document.getElementById('inquiry-section');
             const form = document.getElementById('registration-form');
             const nameInput = document.getElementById('applicant-name');
             const nameError = document.getElementById('name-error');
@@ -1086,6 +1099,22 @@
             const lineError = document.getElementById('line-error');
             const emailError = document.getElementById('email-error');
             const eventsError = document.getElementById('events-error');
+
+            // 切換「報名頁」與「電子回條頁」獨立畫面
+            function showReceiptPageView() {
+                pageHeader?.classList.add('hidden');
+                document.getElementById('form-card')?.classList.add('hidden');
+                inquirySection?.classList.add('hidden');
+                document.getElementById('receipt-card')?.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function showRegistrationPageView() {
+                document.getElementById('receipt-card')?.classList.add('hidden');
+                pageHeader?.classList.remove('hidden');
+                document.getElementById('form-card')?.classList.remove('hidden');
+                inquirySection?.classList.remove('hidden');
+            }
 
             // Handle Region Change -> Dynamic Location Options
             function handleRegionChange() {
@@ -1132,7 +1161,6 @@
             eventCards.forEach((card) => {
                 const checkbox = card.querySelector('.event-checkbox');
                 card.addEventListener('click', (e) => {
-                    // 點擊人數下拉選單區域時，不觸發卡片取消勾選
                     if (e.target.closest('#event-2-count-wrapper')) return;
                     if (!checkbox) return;
                     if (checkbox.disabled) {
@@ -1435,13 +1463,9 @@
                 }
                 updateQuotaDisplay();
 
-                // Render Receipt
+                // Render Receipt & Switch to Receipt View
                 renderReceipt(payload);
-
-                // Show Success Screen
-                document.getElementById('form-card')?.classList.add('hidden');
-                document.getElementById('receipt-card')?.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showReceiptPageView();
                 showToast(emailVal ? '報名資料已送出，回條將自動寄至您的信箱！' : '報名資料已成功送出與同步！', 'success');
             });
 
@@ -1544,7 +1568,7 @@
                 copyToClipboard(summary, '已複製報名資訊至剪貼簿！');
             });
 
-            // Reset Form Button
+            // Reset Form Button -> Back to Registration Page
             document.getElementById('reset-btn').addEventListener('click', () => {
                 form.reset();
                 locationContainer.classList.add('hidden');
@@ -1553,8 +1577,7 @@
                 updateClassPreview();
                 updateQuotaDisplay();
                 setSignupExpanded(true);
-                document.getElementById('receipt-card')?.classList.add('hidden');
-                document.getElementById('form-card')?.classList.remove('hidden');
+                showRegistrationPageView();
                 setTimeout(() => {
                     document.getElementById('toggle-signup-btn')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }, 100);
