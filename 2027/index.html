@@ -1087,6 +1087,8 @@
             const event2FullBadge = document.getElementById('event-2-full-badge');
             const event2CountWrapper = document.getElementById('event-2-count-wrapper');
             const event2CountSelect = document.getElementById('event-2-count');
+            const otherParticipantsWrapper = document.getElementById('other-participants-wrapper');
+            const otherParticipantsFields = document.getElementById('other-participants-fields');
             const quotaTextEl = document.getElementById('quota-text');
             const quotaBadgeEl = document.getElementById('quota-badge');
             const quotaSyncStatusEl = document.getElementById('quota-sync-status');
@@ -1107,7 +1109,6 @@
             const emailError = document.getElementById('email-error');
             const eventsError = document.getElementById('events-error');
 
-            // 切換「報名頁」與「電子回條頁」獨立畫面
             function showReceiptPageView() {
                 pageHeader?.classList.add('hidden');
                 document.getElementById('form-card')?.classList.add('hidden');
@@ -1121,6 +1122,51 @@
                 pageHeader?.classList.remove('hidden');
                 document.getElementById('form-card')?.classList.remove('hidden');
                 inquirySection?.classList.remove('hidden');
+            }
+
+            // 依選擇人數 (2~10) 保留既有輸入值並動態產生 (N - 1) 個「其他參與人姓名」欄位
+            function renderOtherParticipantFields() {
+                if (!otherParticipantsWrapper || !otherParticipantsFields) return;
+                const isSelected = Boolean(event2Checkbox && event2Checkbox.checked);
+                const countVal = parseInt(event2CountSelect?.value || '', 10);
+
+                if (!isSelected || isNaN(countVal) || countVal < 2) {
+                    otherParticipantsWrapper.classList.add('hidden');
+                    otherParticipantsFields.innerHTML = '';
+                    return;
+                }
+
+                const existingValues = Array.from(otherParticipantsFields.querySelectorAll('input.other-participant-input'))
+                    .map(inp => inp.value);
+
+                const extraCount = countVal - 1;
+                otherParticipantsFields.innerHTML = '';
+
+                for (let i = 0; i < extraCount; i++) {
+                    const idx = i + 1;
+                    const rowDiv = document.createElement('div');
+                    rowDiv.className = 'space-y-1';
+
+                    const lbl = document.createElement('label');
+                    lbl.htmlFor = `other-participant-${idx}`;
+                    lbl.className = 'block text-xs font-bold text-earth-800';
+                    lbl.innerHTML = `其他參與人 ${idx} 姓名 <span class="text-rose-500">*</span>`;
+
+                    const inp = document.createElement('input');
+                    inp.type = 'text';
+                    inp.id = `other-participant-${idx}`;
+                    inp.name = `otherParticipant${idx}`;
+                    inp.maxLength = 30;
+                    inp.placeholder = `請輸入第 ${idx} 位同行者姓名`;
+                    inp.value = existingValues[i] || '';
+                    inp.className = 'other-participant-input w-full bg-earth-50 border border-earth-300 text-earth-900 text-xs sm:text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amberTea-500 focus:bg-white transition-all';
+
+                    rowDiv.appendChild(lbl);
+                    rowDiv.appendChild(inp);
+                    otherParticipantsFields.appendChild(rowDiv);
+                }
+
+                otherParticipantsWrapper.classList.remove('hidden');
             }
 
             // Handle Region Change -> Dynamic Location Options
@@ -1177,6 +1223,11 @@
                     checkbox.checked = !checkbox.checked;
                     card.classList.toggle('selected', checkbox.checked);
                     eventsError?.classList.add('hidden');
+
+                    // 每次重新勾選或取消 1/16 活動時，重置參加人數為「未選取」避免遺漏注意
+                    if (checkbox === event2Checkbox && event2CountSelect) {
+                        event2CountSelect.value = '';
+                    }
                     updateQuotaDisplay();
                 });
             });
@@ -1394,19 +1445,41 @@
                     isValid = false;
                 }
 
-                // Double check quota & selected headcount before submission
+                // Validate 1/16 Headcount & Other Participants Names
                 const hasSelectedEvent2 = selectedEvents.includes(EVENT2_NAME);
-                const event2Count = hasSelectedEvent2 ? (parseInt(event2CountSelect?.value || '1', 10) || 1) : 0;
-                const currentRemaining = getRemainingQuota();
+                const rawCountVal = (event2CountSelect?.value || '').trim();
+                const event2Count = hasSelectedEvent2 ? (parseInt(rawCountVal, 10) || 0) : 0;
+                const otherParticipants = [];
 
-                if (hasSelectedEvent2 && (currentRemaining <= 0 || event2Count > currentRemaining)) {
-                    const msg = currentRemaining <= 0
-                        ? '抱歉！1/16 手作體驗名額（40 位）已額滿，請取消勾選後再送出。'
-                        : `抱歉！1/16 手作體驗目前僅剩 ${currentRemaining} 位名額，請調整參加人數後再送出。`;
-                    showToast(msg, 'error');
-                    showValidationModal([msg], event2Card);
-                    updateQuotaDisplay();
-                    return;
+                if (hasSelectedEvent2) {
+                    if (!rawCountVal || isNaN(event2Count) || event2Count < 1 || event2Count > 10) {
+                        validationMessages.push('1/16 活動參加人數：目前為「未選取」，請選擇參加人數');
+                        if (!firstInvalidEl) firstInvalidEl = event2CountSelect;
+                        isValid = false;
+                    } else if (event2Count >= 2) {
+                        const inputs = Array.from(otherParticipantsFields?.querySelectorAll('input.other-participant-input') || []);
+                        for (let i = 0; i < inputs.length; i++) {
+                            const pName = (inputs[i].value || '').trim();
+                            if (!pName) {
+                                validationMessages.push(`其他參與人 ${i + 1} 姓名：請填寫姓名`);
+                                if (!firstInvalidEl) firstInvalidEl = inputs[i];
+                                isValid = false;
+                            } else {
+                                otherParticipants.push(pName);
+                            }
+                        }
+                    }
+
+                    const currentRemaining = getRemainingQuota();
+                    if (event2Count >= 1 && (currentRemaining <= 0 || event2Count > currentRemaining)) {
+                        const msg = currentRemaining <= 0
+                            ? '抱歉！1/16 手作體驗名額（40 位）已額滿，請取消勾選後再送出。'
+                            : `抱歉！1/16 手作體驗目前僅剩 ${currentRemaining} 位名額，請調整參加人數後再送出。`;
+                        showToast(msg, 'error');
+                        showValidationModal([msg], event2Card);
+                        updateQuotaDisplay();
+                        return;
+                    }
                 }
 
                 if (!isValid) {
@@ -1437,6 +1510,7 @@
                     email: emailVal,
                     events: selectedEvents,
                     event2Count: event2Count,
+                    otherParticipants: otherParticipants,
                     time: formattedTime
                 };
 
@@ -1522,9 +1596,17 @@
                     const icon = document.createElement('i');
                     icon.className = "fa-solid fa-leaf text-forest-500 text-xs mt-1 shrink-0";
                     const titleSpan = document.createElement('span');
-                    titleSpan.textContent = (item === EVENT2_NAME && data.event2Count)
-                        ? `${item}（參加人數：${data.event2Count} 人）`
-                        : item;
+
+                    if (item === EVENT2_NAME && data.event2Count) {
+                        const countText = data.event2Count === 1 ? '本人參加' : `${data.event2Count} 人`;
+                        const othersText = (Array.isArray(data.otherParticipants) && data.otherParticipants.length > 0)
+                            ? `；其他參與人：${data.otherParticipants.join('、')}`
+                            : '';
+                        titleSpan.textContent = `${item}（${countText}${othersText}）`;
+                    } else {
+                        titleSpan.textContent = item;
+                    }
+
                     topRow.appendChild(icon);
                     topRow.appendChild(titleSpan);
                     li.appendChild(topRow);
@@ -1555,9 +1637,14 @@
                 if (!lastSubmissionData) return;
                 const locStr = lastSubmissionData.region === '中苑本部' ? '' : ` (${lastSubmissionData.location})`;
                 const eventsWithGroups = lastSubmissionData.events.map(ev => {
-                    const label = (ev === EVENT2_NAME && lastSubmissionData.event2Count)
-                        ? `${ev}（參加人數：${lastSubmissionData.event2Count} 人）`
-                        : ev;
+                    let label = ev;
+                    if (ev === EVENT2_NAME && lastSubmissionData.event2Count) {
+                        const countText = lastSubmissionData.event2Count === 1 ? '本人參加' : `${lastSubmissionData.event2Count} 人`;
+                        const othersText = (Array.isArray(lastSubmissionData.otherParticipants) && lastSubmissionData.otherParticipants.length > 0)
+                            ? `；其他參與人：${lastSubmissionData.otherParticipants.join('、')}`
+                            : '';
+                        label = `${ev}（${countText}${othersText}）`;
+                    }
                     const gUrl = EVENT_GROUP_LINKS[ev];
                     return gUrl ? `${label}\n  LINE 群組：${gUrl}` : label;
                 }).join('\n');
@@ -1578,8 +1665,11 @@
             // Reset Form Button -> Back to Registration Page
             document.getElementById('reset-btn').addEventListener('click', () => {
                 form.reset();
+                if (event2CountSelect) event2CountSelect.value = '';
                 locationContainer.classList.add('hidden');
                 event2CountWrapper?.classList.add('hidden');
+                otherParticipantsWrapper?.classList.add('hidden');
+                if (otherParticipantsFields) otherParticipantsFields.innerHTML = '';
                 eventCards.forEach(card => card.classList.remove('selected'));
                 updateClassPreview();
                 updateQuotaDisplay();
@@ -1657,7 +1747,7 @@
                 return Math.max(0, EVENT2_QUOTA_LIMIT - booked);
             }
 
-            // Update remaining quota badge, headcount dropdown & lock/unlock event 2 option when full
+            // Update remaining quota badge, headcount dropdown, other participants fields & lock/unlock event 2
             function updateQuotaDisplay() {
                 const baseRemaining = getRemainingQuota();
                 const isSelected = Boolean(event2Checkbox && event2Checkbox.checked);
@@ -1671,17 +1761,21 @@
                 if (event2CountSelect) {
                     const maxSelectable = Math.min(10, Math.max(1, baseRemaining));
                     Array.from(event2CountSelect.options).forEach(opt => {
+                        if (!opt.value) return; // 保留「未選取」選項可選
                         const val = parseInt(opt.value, 10);
                         opt.disabled = val > maxSelectable;
-                        opt.textContent = val > maxSelectable ? `${val} 人 (名額不足)` : `${val} 人`;
+                        const baseLabel = val === 1 ? '本人參加' : `${val} 人`;
+                        opt.textContent = val > maxSelectable ? `${baseLabel} (名額不足)` : baseLabel;
                     });
-                    if (parseInt(event2CountSelect.value, 10) > maxSelectable) {
+                    if (event2CountSelect.value && parseInt(event2CountSelect.value, 10) > maxSelectable) {
                         event2CountSelect.value = String(maxSelectable);
                     }
-                    if (isSelected) {
-                        selectedCount = parseInt(event2CountSelect.value, 10) || 1;
+                    if (isSelected && event2CountSelect.value) {
+                        selectedCount = parseInt(event2CountSelect.value, 10) || 0;
                     }
                 }
+
+                renderOtherParticipantFields();
 
                 const displayRemaining = Math.max(0, baseRemaining - selectedCount);
 
