@@ -1142,14 +1142,23 @@
                 if (!isSelected || isNaN(countVal) || countVal < 2) {
                     otherParticipantsWrapper.classList.add('hidden');
                     otherParticipantsFields.innerHTML = '';
+                    otherParticipantsFields.dataset.renderedCount = '0';
+                    return;
+                }
+
+                const extraCount = countVal - 1;
+                // 若目前畫面上已經是相同人數的輸入框，直接顯示不重建，避免打字中失焦閃退
+                if (otherParticipantsFields.dataset.renderedCount === String(extraCount) &&
+                    otherParticipantsFields.querySelectorAll('input.other-participant-input').length === extraCount) {
+                    otherParticipantsWrapper.classList.remove('hidden');
                     return;
                 }
 
                 const existingValues = Array.from(otherParticipantsFields.querySelectorAll('input.other-participant-input'))
                     .map(inp => inp.value);
 
-                const extraCount = countVal - 1;
                 otherParticipantsFields.innerHTML = '';
+                otherParticipantsFields.dataset.renderedCount = String(extraCount);
 
                 for (let i = 0; i < extraCount; i++) {
                     const idx = i + 1;
@@ -1166,9 +1175,10 @@
                     inp.id = `other-participant-${idx}`;
                     inp.name = `otherParticipant${idx}`;
                     inp.maxLength = 30;
+                    inp.autocomplete = 'off';
                     inp.placeholder = `請輸入第 ${idx} 位同行者姓名`;
                     inp.value = existingValues[i] || '';
-                    inp.className = 'other-participant-input w-full bg-earth-50 border border-earth-300 text-earth-900 text-xs sm:text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amberTea-500 focus:bg-white transition-all';
+                    inp.className = 'other-participant-input w-full bg-earth-50 border border-earth-300 text-earth-900 text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amberTea-500 focus:bg-white transition-all';
 
                     rowDiv.appendChild(lbl);
                     rowDiv.appendChild(inp);
@@ -1685,6 +1695,10 @@
                 event2CountWrapper?.classList.add('hidden');
                 otherParticipantsWrapper?.classList.add('hidden');
                 if (otherParticipantsFields) otherParticipantsFields.innerHTML = '';
+                if (otherParticipantsFields) {
+                    otherParticipantsFields.innerHTML = '';
+                    otherParticipantsFields.dataset.renderedCount = '0';
+                }
                 eventCards.forEach(card => card.classList.remove('selected'));
                 updateClassPreview();
                 updateQuotaDisplay();
